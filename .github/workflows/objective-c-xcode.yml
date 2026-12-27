@@ -1,14 +1,7 @@
 
-name: Build Terminus
-
-on:
-  workflow_dispatch:
-  push:
-    branches: [main]
-
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: xcode-27
 
     steps:
       - name: Checkout repository
@@ -16,11 +9,11 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Show Xcode version
-        run: xcodebuild -version
-
-      - name: List project schemes
-        run: xcodebuild -list -project Terminus.xcodeproj
+      - name: Select Xcode 27.2
+        run: |
+          sudo xcode-select --switch /Applications/Xcode_27.2.app/Contents/Developer
+          xcodebuild -version
+          xcodebuild -showsdks
 
       - name: Build Terminus
         run: |
